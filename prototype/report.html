@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>答题报告 - 上岸精灵</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #FAFBFC;
+            --bg-secondary: #FFFFFF;
+            --bg-tertiary: #F5F6F8;
+            --text-primary: #1A1A2E;
+            --text-secondary: #6B7280;
+            --text-tertiary: #9CA3AF;
+            --accent-primary: #6366F1;
+            --accent-secondary: #8B5CF6;
+            --accent-success: #10B981;
+            --accent-warning: #F59E0B;
+            --accent-danger: #EF4444;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-container {
+            max-width: 430px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: var(--bg-primary);
+            position: relative;
+            padding-bottom: 100px;
+        }
+
+        /* 顶部导航 - 渐变背景 */
+        .header {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        .back-btn {
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0.9;
+            margin-right: 12px;
+        }
+
+        .header-title {
+            font-size: 17px;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        /* 成绩头部 */
+        .score-header {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            padding: 0 20px 40px;
+            color: white;
+            text-align: center;
+        }
+
+        .score-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .score-value {
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .score-total {
+            font-size: 16px;
+            opacity: 0.8;
+        }
+
+        .score-evaluate {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 16px;
+        }
+
+        /* 统计卡片 */
+        .stats-card {
+            margin: -30px 16px 20px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .stat-value.correct { color: var(--accent-success); }
+        .stat-value.wrong { color: var(--accent-danger); }
+        .stat-value.rate { color: var(--accent-primary); }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* 模块分析 */
+        .section {
+            padding: 0 16px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .module-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .module-item {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .module-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .module-score {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .module-score.high { color: var(--accent-success); }
+        .module-score.medium { color: var(--accent-warning); }
+        .module-score.low { color: var(--accent-danger); }
+
+        .module-bar {
+            height: 6px;
+            background: var(--bg-tertiary);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .module-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .module-fill.high { background: var(--accent-success); }
+        .module-fill.medium { background: var(--accent-warning); }
+        .module-fill.low { background: var(--accent-danger); }
+
+        .module-detail {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* AI建议 */
+        .ai-suggest {
+            margin: 0 16px 20px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(139, 92, 246, 0.08));
+            border-radius: var(--radius-lg);
+            padding: 20px;
+        }
+
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .ai-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .ai-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .ai-content {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .ai-content p {
+            margin-bottom: 8px;
+        }
+
+        .ai-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 错题回顾 */
+        .mistake-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .mistake-item {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .mistake-num {
+            width: 32px;
+            height: 32px;
+            background: var(--bg-tertiary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .mistake-info {
+            flex: 1;
+        }
+
+        .mistake-type {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            margin-bottom: 2px;
+        }
+
+        .mistake-question {
+            font-size: 14px;
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .mistake-arrow {
+            font-size: 18px;
+            color: var(--text-tertiary);
+        }
+
+        /* 底部按钮 */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            background: var(--bg-secondary);
+            padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部导航 -->
+        <div class="header">
+            <span class="back-btn">←</span>
+            <span class="header-title">答题报告</span>
+        </div>
+
+        <!-- 成绩头部 -->
+        <div class="score-header">
+            <div class="score-label">本次得分</div>
+            <div class="score-value">68</div>
+            <div class="score-total">/ 100分</div>
+            <div class="score-evaluate">
+                <span>📈</span>
+                <span>进步明显，继续加油！</span>
+            </div>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="stats-card">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value correct">17</div>
+                    <div class="stat-label">做对</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value wrong">8</div>
+                    <div class="stat-label">做错</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value rate">68%</div>
+                    <div class="stat-label">正确率</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块分析 -->
+        <div class="section">
+            <div class="section-title">📊 模块分析</div>
+            <div class="module-list">
+                <div class="module-item">
+                    <div class="module-header">
+                        <span class="module-name">言语理解</span>
+                        <span class="module-score high">80%</span>
+                    </div>
+                    <div class="module-bar">
+                        <div class="module-fill high" style="width: 80%;"></div>
+                    </div>
+                    <div class="module-detail">对8题 / 错2题 · 表现优秀</div>
+                </div>
+                <div class="module-item">
+                    <div class="module-header">
+                        <span class="module-name">判断推理</span>
+                        <span class="module-score medium">60%</span>
+                    </div>
+                    <div class="module-bar">
+                        <div class="module-fill medium" style="width: 60%;"></div>
+                    </div>
+                    <div class="module-detail">对6题 / 错4题 · 还需提升</div>
+                </div>
+                <div class="module-item">
+                    <div class="module-header">
+                        <span class="module-name">资料分析</span>
+                        <span class="module-score low">40%</span>
+                    </div>
+                    <div class="module-bar">
+                        <div class="module-fill low" style="width: 40%;"></div>
+                    </div>
+                    <div class="module-detail">对2题 / 错3题 · 重点突破</div>
+                </div>
+                <div class="module-item">
+                    <div class="module-header">
+                        <span class="module-name">数量关系</span>
+                        <span class="module-score low">25%</span>
+                    </div>
+                    <div class="module-bar">
+                        <div class="module-fill low" style="width: 25%;"></div>
+                    </div>
+                    <div class="module-detail">对1题 / 错3题 · 急需加强</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI建议 -->
+        <div class="ai-suggest">
+            <div class="ai-header">
+                <div class="ai-avatar">🧚</div>
+                <span class="ai-name">AI精灵建议</span>
+            </div>
+            <div class="ai-content">
+                <p>这次练习整体表现不错，正确率较上次提升了12%！👏</p>
+                <p><b>亮点：</b>言语理解是你的强项，继续保持。</p>
+                <p><b>提升点：</b>数量关系和资料分析还有很大进步空间，建议：</p>
+                <p>1. 学习「代入排除法」和「倍数特性法」<br>
+                   2. 每天专项练习10道数量关系题<br>
+                   3. 资料分析重点提升速算能力</p>
+            </div>
+        </div>
+
+        <!-- 错题回顾 -->
+        <div class="section">
+            <div class="section-title">❌ 错题回顾（8道）</div>
+            <div class="mistake-list">
+                <div class="mistake-item">
+                    <div class="mistake-num">5</div>
+                    <div class="mistake-info">
+                        <div class="mistake-type">数量关系</div>
+                        <div class="mistake-question">某单位组织员工去旅游，要求每辆汽车...</div>
+                    </div>
+                    <span class="mistake-arrow">→</span>
+                </div>
+                <div class="mistake-item">
+                    <div class="mistake-num">12</div>
+                    <div class="mistake-info">
+                        <div class="mistake-type">资料分析</div>
+                        <div class="mistake-question">2024年第一季度GDP同比增长...</div>
+                    </div>
+                    <span class="mistake-arrow">→</span>
+                </div>
+                <div class="mistake-item">
+                    <div class="mistake-num">18</div>
+                    <div class="mistake-info">
+                        <div class="mistake-type">判断推理</div>
+                        <div class="mistake-question">如果A成立，那么B必然成立...</div>
+                    </div>
+                    <span class="mistake-arrow">→</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部按钮 -->
+        <div class="bottom-bar">
+            <div class="btn btn-secondary">查看全部解析</div>
+            <div class="btn btn-primary">错题重练</div>
+        </div>
+    </div>
+</body>
+</html>

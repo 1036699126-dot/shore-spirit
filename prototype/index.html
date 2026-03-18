@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>上岸精灵 - 原型</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #F8F9FB;
+            --bg-secondary: #FFFFFF;
+            --bg-tertiary: #F1F3F5;
+            --text-primary: #111827;
+            --text-secondary: #6B7280;
+            --text-tertiary: #9CA3AF;
+            --accent-primary: #4F46E5;
+            --accent-secondary: #7C3AED;
+            --accent-success: #10B981;
+            --accent-warning: #F59E0B;
+            --accent-danger: #EF4444;
+            --border-light: #E5E7EB;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+            --radius-sm: 12px;
+            --radius-md: 16px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-container {
+            max-width: 430px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: var(--bg-primary);
+            position: relative;
+            padding-bottom: 100px;
+        }
+
+        /* 顶部状态栏 - 渐变背景 */
+        .status-bar {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            padding: 24px 24px 32px;
+            border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .countdown {
+            flex: 1;
+        }
+
+        .countdown-label {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .countdown-value {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .countdown-unit {
+            font-size: 16px;
+            font-weight: 500;
+            opacity: 0.9;
+            margin-left: 4px;
+        }
+
+        .today-status {
+            text-align: right;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 16px;
+            border-radius: 24px;
+            font-size: 13px;
+            font-weight: 600;
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .streak-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 16px 20px;
+            border-radius: var(--radius-md);
+            backdrop-filter: blur(10px);
+        }
+
+        .streak-icon {
+            font-size: 28px;
+        }
+
+        .streak-text {
+            font-size: 15px;
+            font-weight: 500;
+            color: white;
+        }
+
+        .streak-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin: 0 4px;
+        }
+
+        /* AI精灵面板 - 圆润卡片 */
+        .ai-panel {
+            margin: 0 20px 20px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .ai-avatar {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 16px rgba(79, 70, 229, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .ai-info {
+            flex: 1;
+        }
+
+        .ai-name {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .ai-role {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .ai-bubble {
+            background: var(--bg-tertiary);
+            padding: 18px 20px;
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-primary);
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .ai-bubble::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 28px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid var(--bg-tertiary);
+        }
+
+        /* 实力值卡片 - 深色圆润 */
+        .power-card {
+            background: linear-gradient(145deg, #1E1B4B 0%, #312E81 100%);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            color: white;
+            margin-bottom: 24px;
+        }
+
+        .power-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .power-title {
+            font-size: 14px;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        .power-score {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .power-progress {
+            margin-bottom: 16px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #818CF8, #A78BFA);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        .power-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        /* 智能诊断 - 圆润列表 */
+        .diagnosis-section {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .diagnosis-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .diagnosis-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-md);
+            transition: all 0.2s ease;
+        }
+
+        .diagnosis-item:hover {
+            background: #E8EAED;
+        }
+
+        .diagnosis-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .diagnosis-icon.good {
+            background: rgba(16, 185, 129, 0.12);
+        }
+
+        .diagnosis-icon.warning {
+            background: rgba(245, 158, 11, 0.12);
+        }
+
+        .diagnosis-icon.danger {
+            background: rgba(239, 68, 68, 0.12);
+        }
+
+        .diagnosis-content {
+            flex: 1;
+        }
+
+        .diagnosis-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 3px;
+        }
+
+        .diagnosis-score {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .diagnosis-tag {
+            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-weight: 600;
+        }
+
+        .diagnosis-tag.good {
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--accent-success);
+        }
+
+        .diagnosis-tag.warning {
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--accent-warning);
+        }
+
+        .diagnosis-tag.danger {
+            background: rgba(239, 68, 68, 0.12);
+            color: var(--accent-danger);
+        }
+
+        /* 刷题统计 - 圆润网格 */
+        .stats-section {
+            margin-bottom: 24px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .stat-item {
+            background: var(--bg-tertiary);
+            padding: 18px;
+            border-radius: var(--radius-md);
+            transition: all 0.2s ease;
+        }
+
+        .stat-item:hover {
+            background: #E8EAED;
+        }
+
+        .stat-name {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .stat-bar {
+            height: 8px;
+            background: var(--border-light);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .stat-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .stat-fill.high { background: var(--accent-success); }
+        .stat-fill.medium { background: var(--accent-warning); }
+        .stat-fill.low { background: var(--accent-danger); }
+
+        .stat-detail {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            font-weight: 500;
+        }
+
+        /* 底部导航 - 圆润 */
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            justify-content: space-around;
+            z-index: 100;
+        }
+
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 16px;
+        }
+
+        .tab-item.active {
+            color: var(--accent-primary);
+        }
+
+        .tab-item:not(.active) {
+            color: var(--text-tertiary);
+        }
+
+        .tab-icon {
+            font-size: 22px;
+            transition: transform 0.2s ease;
+        }
+
+        .tab-item.active .tab-icon {
+            transform: scale(1.1);
+        }
+
+        .tab-label {
+            font-size: 11px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部状态栏 -->
+        <div class="status-bar">
+            <div class="status-header">
+                <div class="countdown">
+                    <div class="countdown-label">距离开考</div>
+                    <div class="countdown-value">
+                        45<span class="countdown-unit">天</span>
+                    </div>
+                </div>
+                <div class="today-status">
+                    <div class="status-badge">
+                        <span>✓</span>
+                        <span>今日已开练</span>
+                    </div>
+                </div>
+            </div>
+            <div class="streak-box">
+                <span class="streak-icon">🔥</span>
+                <span class="streak-text">
+                    热度 streak <span class="streak-number">7</span> 天
+                </span>
+            </div>
+        </div>
+
+        <!-- AI精灵面板 -->
+        <div class="ai-panel">
+            <div class="ai-header">
+                <div class="ai-avatar">🧚</div>
+                <div class="ai-info">
+                    <div class="ai-name">上岸精灵</div>
+                    <div class="ai-role">你的AI备考搭子</div>
+                </div>
+            </div>
+            
+            <div class="ai-bubble">
+                最近言语理解练得不错，但数量关系还在翻车，今天重点攻克一下？预计2周后能提升到70分！
+            </div>
+
+            <!-- 实力值卡片 -->
+            <div class="power-card">
+                <div class="power-header">
+                    <span class="power-title">上岸实力值</span>
+                    <span class="power-score">68</span>
+                </div>
+                <div class="power-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 68%;"></div>
+                    </div>
+                </div>
+                <div class="power-meta">
+                    <span>目标：75分上岸</span>
+                    <span>预估上岸概率 62%</span>
+                </div>
+            </div>
+
+            <!-- 智能诊断 -->
+            <div class="diagnosis-section">
+                <div class="section-title">
+                    <span>📊</span>
+                    <span>近期诊断</span>
+                </div>
+                <div class="diagnosis-list">
+                    <div class="diagnosis-item">
+                        <div class="diagnosis-icon good">📝</div>
+                        <div class="diagnosis-content">
+                            <div class="diagnosis-name">言语理解</div>
+                            <div class="diagnosis-score">85分 · 稳了，保持！</div>
+                        </div>
+                        <span class="diagnosis-tag good">强项</span>
+                    </div>
+                    <div class="diagnosis-item">
+                        <div class="diagnosis-icon warning">🧩</div>
+                        <div class="diagnosis-content">
+                            <div class="diagnosis-name">判断推理</div>
+                            <div class="diagnosis-score">72分 · 图形推理薄弱</div>
+                        </div>
+                        <span class="diagnosis-tag warning">注意</span>
+                    </div>
+                    <div class="diagnosis-item">
+                        <div class="diagnosis-icon warning">📈</div>
+                        <div class="diagnosis-content">
+                            <div class="diagnosis-name">资料分析</div>
+                            <div class="diagnosis-score">68分 · 计算慢，限时训练</div>
+                        </div>
+                        <span class="diagnosis-tag warning">提升</span>
+                    </div>
+                    <div class="diagnosis-item">
+                        <div class="diagnosis-icon danger">🔢</div>
+                        <div class="diagnosis-content">
+                            <div class="diagnosis-name">数量关系</div>
+                            <div class="diagnosis-score">55分 · 严重拖后腿</div>
+                        </div>
+                        <span class="diagnosis-tag danger">薄弱</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 刷题统计 -->
+            <div class="stats-section">
+                <div class="section-title">
+                    <span>📈</span>
+                    <span>各模块战绩</span>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-name">言语理解</div>
+                        <div class="stat-bar">
+                            <div class="stat-fill high" style="width: 80%;"></div>
+                        </div>
+                        <div class="stat-detail">对32 / 错8</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-name">判断推理</div>
+                        <div class="stat-bar">
+                            <div class="stat-fill medium" style="width: 60%;"></div>
+                        </div>
+                        <div class="stat-detail">对24 / 错16</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-name">资料分析</div>
+                        <div class="stat-bar">
+                            <div class="stat-fill medium" style="width: 50%;"></div>
+                        </div>
+                        <div class="stat-detail">对20 / 错20</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-name">数量关系</div>
+                        <div class="stat-bar">
+                            <div class="stat-fill low" style="width: 30%;"></div>
+                        </div>
+                        <div class="stat-detail">对12 / 错28</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部导航 -->
+        <div class="tab-bar">
+            <div class="tab-item active">
+                <span class="tab-icon">🏠</span>
+                <span class="tab-label">基地</span>
+            </div>
+            <div class="tab-item">
+                <span class="tab-icon">📝</span>
+                <span class="tab-label">闯关</span>
+            </div>
+            <div class="tab-item">
+                <span class="tab-icon">🔥</span>
+                <span class="tab-label">技能库</span>
+            </div>
+            <div class="tab-item">
+                <span class="tab-icon">👤</span>
+                <span class="tab-label">我的</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

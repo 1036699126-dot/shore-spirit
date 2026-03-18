@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>刷题 - 上岸精灵</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #FAFBFC;
+            --bg-secondary: #FFFFFF;
+            --bg-tertiary: #F5F6F8;
+            --text-primary: #1A1A2E;
+            --text-secondary: #6B7280;
+            --text-tertiary: #9CA3AF;
+            --accent-primary: #6366F1;
+            --accent-secondary: #8B5CF6;
+            --accent-success: #10B981;
+            --accent-warning: #F59E0B;
+            --accent-danger: #EF4444;
+            --border-light: #E5E7EB;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-container {
+            max-width: 430px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: var(--bg-primary);
+            position: relative;
+        }
+
+        /* 顶部导航栏 - 渐变背景 */
+        .header {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-btn {
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0.9;
+        }
+
+        .header-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .timer {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 12px;
+            border-radius: 16px;
+        }
+
+        .mode-switch {
+            font-size: 13px;
+            opacity: 0.9;
+            cursor: pointer;
+        }
+
+        /* 进度条 */
+        .progress-bar {
+            height: 3px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: white;
+            width: 25%;
+            transition: width 0.3s ease;
+        }
+
+        /* 题目区域 */
+        .question-container {
+            padding: 12px;
+            min-height: calc(100vh - 180px);
+        }
+
+        .question-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .question-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .question-type {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-primary);
+            background: rgba(99, 102, 241, 0.1);
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+
+        .question-number {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .question-content {
+            font-size: 17px;
+            line-height: 1.9;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+
+        /* 选项列表 */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 14px;
+            background: var(--bg-tertiary);
+            border: 1.5px solid transparent;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-item:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .option-item.selected {
+            border-color: var(--accent-primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .option-item.correct {
+            border-color: var(--accent-success);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .option-item.wrong {
+            border-color: var(--accent-danger);
+            background: rgba(239, 68, 68, 0.05);
+        }
+
+        .option-label {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+
+        .option-item.selected .option-label {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        .option-item.correct .option-label {
+            background: var(--accent-success);
+            color: white;
+        }
+
+        .option-item.wrong .option-label {
+            background: var(--accent-danger);
+            color: white;
+        }
+
+        .option-text {
+            font-size: 15px;
+            line-height: 1.6;
+            padding-top: 3px;
+        }
+
+        /* 答案解析区域 - 背题模式显示 */
+        .answer-section {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .answer-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .answer-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .answer-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--accent-success);
+        }
+
+        .analysis-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .analysis-content {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        /* AI建议问题 */
+        .ai-suggest {
+            margin-top: 16px;
+            padding-top: 16px;
+        }
+
+        .ai-suggest-title {
+            font-size: 13px;
+            color: var(--text-tertiary);
+            margin-bottom: 10px;
+        }
+
+        .ai-suggest-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .ai-suggest-item {
+            font-size: 13px;
+            color: var(--accent-primary);
+            background: rgba(99, 102, 241, 0.08);
+            padding: 8px 14px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .ai-suggest-item:hover {
+            background: rgba(99, 102, 241, 0.15);
+        }
+
+        /* AI精灵入口 */
+        .ai-entry {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .ai-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .ai-info {
+            flex: 1;
+        }
+
+        .ai-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .ai-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .ai-arrow {
+            font-size: 18px;
+            color: var(--text-tertiary);
+        }
+
+        /* 底部操作栏 */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            background: var(--bg-secondary);
+            padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 10px 16px;
+            background: var(--bg-tertiary);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .submit-btn {
+            padding: 10px 24px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* 题号导航面板 */
+        .question-panel {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+            padding: 20px;
+            z-index: 200;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-panel.active {
+            display: block;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .panel-title {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .panel-close {
+            font-size: 20px;
+            color: var(--text-tertiary);
+            cursor: pointer;
+        }
+
+        .question-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .question-num {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+        }
+
+        .question-num.current {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        .question-num.answered {
+            background: var(--accent-success);
+            color: white;
+        }
+
+        .panel-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 150;
+        }
+
+        .panel-overlay.active {
+            display: block;
+        }
+
+        /* 遮罩层 */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 150;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部导航 -->
+        <div class="header">
+            <div class="header-left">
+                <span class="back-btn">←</span>
+                <span class="header-title">智能组卷</span>
+            </div>
+            <div class="header-right">
+                <div class="timer">
+                    <span>⏱️</span>
+                    <span>12:34</span>
+                </div>
+                <span class="mode-switch">背题模式</span>
+            </div>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <!-- 题目内容 -->
+        <div class="question-container">
+            <!-- 题目卡片 -->
+            <div class="question-card">
+                <div class="question-meta">
+                    <span class="question-type">数量关系</span>
+                    <span class="question-number">第 5 / 20 题</span>
+                </div>
+                <div class="question-content">
+                    某单位组织员工去旅游，要求每辆汽车坐的人数相同。如果每辆车坐20人，还剩下2名员工；如果减少一辆汽车，员工正好可以平均分到每辆汽车。问该单位共有多少名员工？
+                </div>
+                <div class="options-list">
+                    <div class="option-item selected">
+                        <span class="option-label">A</span>
+                        <span class="option-text">244</span>
+                    </div>
+                    <div class="option-item">
+                        <span class="option-label">B</span>
+                        <span class="option-text">242</span>
+                    </div>
+                    <div class="option-item">
+                        <span class="option-label">C</span>
+                        <span class="option-text">220</span>
+                    </div>
+                    <div class="option-item">
+                        <span class="option-label">D</span>
+                        <span class="option-text">224</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 答案解析 - 背题模式显示 -->
+            <div class="answer-section">
+                <div class="answer-header">
+                    <span class="answer-label">正确答案</span>
+                    <span class="answer-value">B. 242</span>
+                </div>
+                <div class="analysis-title">解析</div>
+                <div class="analysis-content">
+                    设原来有x辆车，员工总数为y人。<br>
+                    根据题意：y = 20x + 2<br>
+                    减少一辆车后：y = (x-1) × k（k为整数）<br>
+                    即 20x + 2 能被 (x-1) 整除<br>
+                    代入选项验证，242 = 20×12 + 2，且 242 ÷ 11 = 22，符合条件。
+                </div>
+                <div class="ai-suggest">
+                    <div class="ai-suggest-title">💡 你可能想问</div>
+                    <div class="ai-suggest-list">
+                        <span class="ai-suggest-item">代入排除法怎么用？</span>
+                        <span class="ai-suggest-item">为什么选B？</span>
+                        <span class="ai-suggest-item">类似题型推荐</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI精灵入口 -->
+            <div class="ai-entry">
+                <div class="ai-avatar">🧚</div>
+                <div class="ai-info">
+                    <div class="ai-title">问AI精灵</div>
+                    <div class="ai-desc">不懂就问，随时解答</div>
+                </div>
+                <span class="ai-arrow">→</span>
+            </div>
+        </div>
+
+        <!-- 底部操作栏 -->
+        <div class="bottom-bar">
+            <div class="nav-buttons">
+                <button class="nav-btn">← 上一题</button>
+                <button class="nav-btn">题卡</button>
+            </div>
+            <button class="submit-btn">交卷</button>
+        </div>
+    </div>
+</body>
+</html>

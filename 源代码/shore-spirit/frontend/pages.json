@@ -1,0 +1,116 @@
+{
+    "pages": [
+        {
+            "path": "src/pages/index/index",
+            "style": {
+                "navigationBarTitleText": "上岸精灵",
+                "navigationBarBackgroundColor": "#ffffff",
+                "navigationBarTextStyle": "black",
+                "navigationStyle": "custom"
+            }
+        },
+        {
+            "path": "src/pages/practice/practice",
+            "style": {
+                "navigationBarTitleText": "闯关",
+                "navigationBarBackgroundColor": "#ffffff",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "src/pages/skills/skills",
+            "style": {
+                "navigationBarTitleText": "技能库",
+                "navigationBarBackgroundColor": "#ffffff",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "src/pages/profile/profile",
+            "style": {
+                "navigationBarTitleText": "我的",
+                "navigationBarBackgroundColor": "#ffffff",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "src/pages/question/question",
+            "style": {
+                "navigationBarTitleText": "刷题",
+                "navigationBarBackgroundColor": "#ffffff",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "src/pages/ai-chat/ai-chat",
+            "style": {
+                "navigationBarTitleText": "AI精灵",
+                "navigationBarBackgroundColor": "#ffffff",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "src/pages/skill-detail/skill-detail",
+            "style": {
+                "navigationBarTitleText": "技能详情",
+                "navigationBarBackgroundColor": "#ffffff",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "src/pages/report/report",
+            "style": {
+                "navigationBarTitleText": "答题报告",
+                "navigationBarBackgroundColor": "#ffffff",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "src/pages/mistakes/mistakes",
+            "style": {
+                "navigationBarTitleText": "翻车记录",
+                "navigationBarBackgroundColor": "#ffffff",
+                "navigationBarTextStyle": "black"
+            }
+        }
+    ],
+    "globalStyle": {
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "上岸精灵",
+        "navigationBarBackgroundColor": "#F8F9FA",
+        "backgroundColor": "#F8F9FA"
+    },
+    "tabBar": {
+        "color": "#9CA3AF",
+        "selectedColor": "#6366F1",
+        "borderStyle": "white",
+        "backgroundColor": "#ffffff",
+        "list": [
+            {
+                "pagePath": "src/pages/index/index",
+                "iconPath": "src/static/tabbar/home.png",
+                "selectedIconPath": "src/static/tabbar/home-active.png",
+                "text": "首页"
+            },
+            {
+                "pagePath": "src/pages/practice/practice",
+                "iconPath": "src/static/tabbar/practice.png",
+                "selectedIconPath": "src/static/tabbar/practice-active.png",
+                "text": "闯关"
+            },
+            {
+                "pagePath": "src/pages/skills/skills",
+                "iconPath": "src/static/tabbar/skills.png",
+                "selectedIconPath": "src/static/tabbar/skills-active.png",
+                "text": "技能库"
+            },
+            {
+                "pagePath": "src/pages/profile/profile",
+                "iconPath": "src/static/tabbar/profile.png",
+                "selectedIconPath": "src/static/tabbar/profile-active.png",
+                "text": "我的"
+            }
+        ]
+    },
+    "condition": {}
+}
